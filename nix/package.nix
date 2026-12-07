@@ -26,6 +26,17 @@ stdenv.mkDerivation {
   version = "${version}-${builtins.substring 0 7 srcRev}";
   inherit src patches;
 
+  # ROCm's host_defines.h defines __noinline__ empty for a GCC host compile, which turns libstdc++ 16's
+  # [[__gnu__::__noinline__]] in <format> (through <chrono>) into a syntax error. Upstream builds with g++-14,
+  # whose <format> has no such attribute; parsing <chrono> before the HIP headers keeps GCC 16.
+  postPatch = ''
+    sed -i '1i #include <chrono>' libr4d/r4d_selftest.cpp
+  '';
+
+  # nixpkgs' -Werror=format-security stops arch/inkling2 at 2.6.0 (a format string held in a variable);
+  # upstream's build has no such flag.
+  hardeningDisable = [ "format" ];
+
   nativeBuildInputs = [
     cmake
     ninja

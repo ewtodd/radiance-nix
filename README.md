@@ -50,7 +50,7 @@ Installed:
 
 ```sh
 nix build                    # result/bin/radiance
-nix run . -- --model /models/qwen3.8-27b-fp8.rad --tp 2 --port 8100
+nix run . -- --config radiance.yaml      # 2.x: one YAML file, no model flags
 nix develop                  # radiance, the SDK and ROCM_PATH on the shell
 ```
 
@@ -99,7 +99,8 @@ The NixOS service that runs it lives in the host configuration, not here.
 
 ## Updating Radiance
 
-1. Point the `radiance-src` input in `flake.nix` at the new upstream commit's archive.
+1. Point the `radiance-src` input in `flake.nix` at the new upstream commit (`rev=` of the shallow git URL;
+   codeberg's archive endpoint stalled on 2.6.0).
 2. Set `srcRev` to the new short rev.
 3. If upstream released, bump `version` in `nix/package.nix`.
 4. Run `nix flake lock` and `nix build`.
@@ -108,6 +109,5 @@ If the build breaks, check upstream's `Dockerfile` and `CMakeLists.txt` for new 
 
 ### Patches
 
-`mkRadiance { patches = [ ... ]; }` applies patches to the upstream source. `patches/checkpoint-spill.patch`
-(exposed as `lib.x86_64-linux.patches.checkpointSpill`, built as `.#radiance-spill`) adds a disk tier for the
-checkpoint slots: `--checkpoint-dir DIR --disk-checkpoints N`. With neither flag the engine behaves as unpatched.
+`mkRadiance { patches = [ ... ]; }` applies patches to the upstream source. None ship today: the checkpoint
+disk tier patch for 1.17 was dropped at 2.6.0, whose own `checkpoint-dir` backs the checkpoints with a file.

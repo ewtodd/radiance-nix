@@ -8,7 +8,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     radiance-src = {
-      url = "https://codeberg.org/StillDeadcode/radiance/archive/19d4e8fe0e18071b9b6300f15fc4ccf38dc4fa3d.tar.gz";
+      url = "git+https://codeberg.org/StillDeadcode/radiance?rev=63965a4e2c146b131a54d2e28e8e4b3ab8fabc86&shallow=1";
       flake = false;
     };
   };
@@ -28,7 +28,7 @@
         {
           pkgs,
           gpuTargets ? [ "gfx1201" ],
-          # Patches applied to the upstream source (-p1), e.g. [ patches.checkpointSpill ].
+          # Patches applied to the upstream source (-p1).
           patches ? [ ],
         }:
         let
@@ -41,32 +41,22 @@
         pkgs.callPackage ./nix/package.nix {
           inherit rocmSdk rocmSdkCc gpuTargets patches;
           src = radiance-src;
-          srcRev = "19d4e8fe0e18071b9b6300f15fc4ccf38dc4fa3d";
-          version = "1.17.0";
+          srcRev = "63965a4e2c146b131a54d2e28e8e4b3ab8fabc86";
+          version = "2.6.0";
         };
 
       pkgs = import nixpkgs {
         inherit system;
         config.allowUnfree = true;
       };
-      # Out-of-tree patches, to pass to mkRadiance.
-      patches = {
-        # A disk tier for the checkpoint slots (--checkpoint-dir DIR --disk-checkpoints N); off
-        # unless both flags are given. See patches/checkpoint-spill.patch.
-        checkpointSpill = ./patches/checkpoint-spill.patch;
-      };
       radiance = mkRadiance { inherit pkgs; };
-      radiance-spill = mkRadiance {
-        inherit pkgs;
-        patches = [ patches.checkpointSpill ];
-      };
     in
     {
-      lib.${system} = { inherit mkRadiance patches; };
+      lib.${system} = { inherit mkRadiance; };
 
       packages.${system} = {
         default = radiance;
-        inherit radiance radiance-spill;
+        inherit radiance;
       };
 
       devShells.${system}.default = pkgs.mkShell {

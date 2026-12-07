@@ -19,15 +19,19 @@
     "radiance-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1793815018,
-        "narHash": "sha256-D3FLOs38Rbxy2PDhfBJI94M+/oEG/Xx1ff8Xp2xuYJw=",
-        "rev": "19d4e8fe0e18071b9b6300f15fc4ccf38dc4fa3d",
-        "type": "tarball",
-        "url": "https://codeberg.org/api/v1/repos/StillDeadcode/radiance/archive/19d4e8fe0e18071b9b6300f15fc4ccf38dc4fa3d.tar.gz"
+        "lastModified": 1796493231,
+        "narHash": "sha256-V0oOUDKWLZGxnFB+r2x6enYIDpKWPHblMWk6JL6sXMw=",
+        "ref": "HEAD",
+        "rev": "63965a4e2c146b131a54d2e28e8e4b3ab8fabc86",
+        "shallow": true,
+        "type": "git",
+        "url": "https://codeberg.org/StillDeadcode/radiance"
       },
       "original": {
-        "type": "tarball",
-        "url": "https://codeberg.org/StillDeadcode/radiance/archive/19d4e8fe0e18071b9b6300f15fc4ccf38dc4fa3d.tar.gz"
+        "rev": "63965a4e2c146b131a54d2e28e8e4b3ab8fabc86",
+        "shallow": true,
+        "type": "git",
+        "url": "https://codeberg.org/StillDeadcode/radiance"
       }
     },
     "root": {
