@@ -19,16 +19,16 @@
     "radiance-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796493231,
-        "narHash": "sha256-V0oOUDKWLZGxnFB+r2x6enYIDpKWPHblMWk6JL6sXMw=",
+        "lastModified": 1796917847,
+        "narHash": "sha256-ge7jGaQQzvPjjx0MDFJ3UtxA0JXbi4Qh1Rue15sy5iU=",
         "ref": "HEAD",
-        "rev": "63965a4e2c146b131a54d2e28e8e4b3ab8fabc86",
+        "rev": "acd90986892f8c6da16342989a24fc4850191d2a",
         "shallow": true,
         "type": "git",
         "url": "https://codeberg.org/StillDeadcode/radiance"
       },
       "original": {
-        "rev": "63965a4e2c146b131a54d2e28e8e4b3ab8fabc86",
+        "rev": "acd90986892f8c6da16342989a24fc4850191d2a",
         "shallow": true,
         "type": "git",
         "url": "https://codeberg.org/StillDeadcode/radiance"

@@ -8,7 +8,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     radiance-src = {
-      url = "git+https://codeberg.org/StillDeadcode/radiance?rev=63965a4e2c146b131a54d2e28e8e4b3ab8fabc86&shallow=1";
+      url = "git+https://codeberg.org/StillDeadcode/radiance?rev=acd90986892f8c6da16342989a24fc4850191d2a&shallow=1";
       flake = false;
     };
   };
@@ -41,8 +41,8 @@
         pkgs.callPackage ./nix/package.nix {
           inherit rocmSdk rocmSdkCc gpuTargets patches;
           src = radiance-src;
-          srcRev = "63965a4e2c146b131a54d2e28e8e4b3ab8fabc86";
-          version = "2.6.0";
+          srcRev = "acd90986892f8c6da16342989a24fc4850191d2a";
+          version = "2.9.0";
         };
 
       pkgs = import nixpkgs {
